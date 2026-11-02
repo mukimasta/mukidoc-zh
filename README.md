@@ -2,7 +2,7 @@
 
 > English version: [mukidoc](https://github.com/mukimasta/mukidoc)
 
-**为大型项目设计的结构化文档协议。**
+**为 Agent-Native 大型项目设计的结构化文档协议。**
 
 MukiDoc 用结构化的文档保存项目理念、项目架构、项目路线等高层次的项目上下文，以及 Design → System Design → Implementation 三个层级的核心设计链文档。MukiDoc 的协议为这些文档规定了清晰的结构，AI 依据协议掌握项目的全局，并在编写代码的同时维护文档，使其始终保持清晰、优雅和整洁。
 
