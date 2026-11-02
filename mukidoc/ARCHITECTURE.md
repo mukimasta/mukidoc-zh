@@ -15,7 +15,7 @@ flowchart LR
         DesignChain["Design Chain"]
         Information["Information"]
         Evaluation["Evaluation"]
-        AgentMD["AGENTS.md"]
+        Protocol["MukiDoc 协议"]
     end
 
     Human <--> MukiDoc
@@ -25,7 +25,7 @@ flowchart LR
     Agent -->|Develop · Test · Evaluate| Project
     MukiDoc ==> Project
 
-    AgentMD --> Agent
+    Protocol --> Agent
 ```
 
 ## Project Context
@@ -80,12 +80,12 @@ flowchart LR
     Human[开发者] --> Runner[初始化脚本]
     Skill --> Runner
     Bundle[骨架清单与协议模板] --> Runner
-    Runner --> Target[目标项目骨架与 AGENTS.md]
+    Runner --> Target[目标项目骨架、协议与入口]
     Runner --> Report[创建、保留、版本与备份报告]
     Report --> Agent
 ```
 
-初始化默认保留已有文件，旧协议更新经用户明确选择后先备份再替换。根目录 AGENTS.md 经导出器进入 Skill 的独立资源包；Skill 运行时使用随包版本，不查询在线最新版本。
+初始化默认保留已有文件，项目的 AGENTS.md 从不改写；旧协议更新和旧版入口迁移经用户明确选择后先备份再替换。根目录 MUKIDOC_PROTOCOL.md 经导出器进入 Skill 的独立资源包；Skill 运行时使用随包版本，不查询在线最新版本。
 
 ## Runtime
 
@@ -142,7 +142,7 @@ sequenceDiagram
     2. 主要通过 MukiDoc 理解和掌控项目，不需要长期记住代码细节。
 2. AI Agent
     1. 细化设计，完成开发、测试和评价，并同步更新相关文档。
-    2. AGENTS.md 由 MukiDoc 维护，为 Agent 提供固定的工作规则。
+    2. 从项目的 AGENTS.md 进入，再读 MUKIDOC_PROTOCOL.md：协议由 MukiDoc 维护，提供固定的工作规则；AGENTS.md 归项目，写本项目的规矩。
 3. MukiDoc
     1. Project Context
         1. README：项目入口。
@@ -171,18 +171,19 @@ sequenceDiagram
     5. Bootstrap
         1. Skill：初始化入口与协议更新选择。
         2. 初始化脚本：检查路径、建立骨架、保留内容和备份替换。
-        3. 资源包：版本、固定清单、骨架文档和完整协议。
+        3. 资源包：版本、固定清单、骨架文档、完整协议、入口模板和旧版协议指纹。
         4. 导出器与测试：同步权威协议并验证交付行为。
 
 
 ## 文件结构
 
-基础目录和骨架文档固定建立并保留，即使暂时为空。根目录 README.md、AGENTS.md 与 mukidoc 下七份 Project Context 文档为固定文件；三层设计链、Information 的四类目录及 Evaluation 的四个承诺来源目录为固定入口。Area、具体设计文档和标注可选的文件按需创建。MukiCheck 尚未落地，不纳入当前初始化要求。
+基础目录和骨架文档固定建立并保留，即使暂时为空。根目录 README.md、AGENTS.md、MUKIDOC_PROTOCOL.md 与 mukidoc 下七份 Project Context 文档为固定文件；三层设计链、Information 的四类目录及 Evaluation 的四个承诺来源目录为固定入口。Area、具体设计文档和标注可选的文件按需创建。MukiCheck 尚未落地，不纳入当前初始化要求。
 
 ```text
 /
 ├── README.md
 ├── AGENTS.md
+├── MUKIDOC_PROTOCOL.md
 │
 ├── mukidoc/
 │   ├── OVERVIEW.md

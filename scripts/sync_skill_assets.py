@@ -18,12 +18,12 @@ def main():
     args = parser.parse_args()
     manifest_path = ASSETS / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    data = (ROOT / "AGENTS.md").read_bytes()
+    data = (ROOT / "MUKIDOC_PROTOCOL.md").read_bytes()
     versions = re.findall(rb"<!-- MukiDoc protocol version: (\d+\.\d+\.\d+) -->", data)
     if len(versions) != 1:
-        raise ValueError("Canonical AGENTS.md must have exactly one protocol version marker")
+        raise ValueError("Canonical MUKIDOC_PROTOCOL.md must have exactly one protocol version marker")
     version = versions[0].decode()
-    current = ASSETS / "template/AGENTS.md"
+    current = ASSETS / "template/MUKIDOC_PROTOCOL.md"
     if not args.check and current.exists() and current.read_bytes() != data:
         before = tuple(map(int, manifest["protocol_version"].split(".")))
         after = tuple(map(int, version.split(".")))
@@ -33,7 +33,7 @@ def main():
     expected["protocol_version"] = version
     expected["files"] = dict(manifest["files"])
     for name in manifest["files"]:
-        content = data if name == "AGENTS.md" else (ASSETS / "template" / name).read_bytes()
+        content = data if name == "MUKIDOC_PROTOCOL.md" else (ASSETS / "template" / name).read_bytes()
         expected["files"][name] = hashlib.sha256(content).hexdigest()
     if args.check:
         if not current.exists() or current.read_bytes() != data or expected != manifest:
