@@ -23,4 +23,6 @@ MukiDoc 中的文档应优先追求清晰、自然和高信息密度。文档首
 
 固定目录包括 mukidoc/、三层设计链、Information 及其四个分类目录、Evaluation 及其四个承诺来源目录，即使为空也需保留。Git 项目使用 `.gitkeep` 保留空目录。根目录用专属的 mukidoc/，`docs/` 留给项目自己按惯例使用。Area、具体设计文档、Evaluation Suite，以及 DATA_MODEL.md、RUNTIME.md、TECH_STACK.md、API.md 等可选文档仍按需创建。
 
+Human 确认过的文档要让人和 Agent 都看得出来。确认记在文档自己的开头：front matter 里的 `review` 写确认的日期，确认之后又改过的再加 `changed`。确认过的文档可信度最高，和代码或其他文档冲突时要提出来，不能悄悄改掉。只有 Human 能写 `review`；Agent 修改已确认的文档时写 `changed`。TODO 和 Information 不做确认。
+
 具体文档类型可以进一步规定自己的结构、篇幅和写作方式，但默认继承这些原则。

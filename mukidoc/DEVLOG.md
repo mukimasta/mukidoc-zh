@@ -82,3 +82,7 @@
 1. 定位改为「为 Agent-Native 大型项目设计的结构化文档协议」，点明 MukiDoc 面向人与 Agent 共同开发的项目，而不只是规模大的项目。README 与 OVERVIEW 据此更新。
 
 2. 协议与 Skill 升到 0.3.0：协议从 AGENTS.md 移到根目录的 `MUKIDOC_PROTOCOL.md`，AGENTS.md 改为归项目所有的入口，只写先读协议和本项目的规矩。起因是给 MukiIntelligence 这类包含多个 MukiDoc 项目的上层目录接入 MukiDoc 时，发现它 AGENTS.md 里的跨项目约定一装协议就会被覆盖。初始化脚本改为只管理协议文件，不改写已有的 AGENTS.md；能逐字识别把协议放在 AGENTS.md 的 0.1.0、0.2.0，经确认后迁移；`mukidoc/` 已是另一个 Git 仓库时拒绝写入。测试从 18 项增至 25 项。
+
+### 2026-11-08
+
+1. 协议升到 0.4.0：加了 Review 一节，Human 确认过的文档在开头记 `review: 日期`，Agent 改过之后加 `changed: 日期`，确认过的文档可信度最高。起因是 MukiBoard 要显示每份文档 Human 看过没有，这个信息 Agent 也要知道。
