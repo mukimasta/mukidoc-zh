@@ -86,3 +86,7 @@
 ### 2026-11-08
 
 1. 协议升到 0.4.0：加了 Review 一节，Human 确认过的文档在开头记 `review: 日期`，Agent 改过之后加 `changed: 日期`，确认过的文档可信度最高。起因是 MukiBoard 要显示每份文档 Human 看过没有，这个信息 Agent 也要知道。
+
+### 2026-11-09
+
+1. 协议升到 0.5.0：去掉 Review 一节，Human 确认文档的规矩归 CoFlow，字段改叫 `coflow.*`，写在 Worlds 根目录 AGENTS.md（DECISION 12）。起因是定下 CoFlow 的约定时，发现 MukiDoc 不该知道 CoFlow，review 的范围也超出单个项目。

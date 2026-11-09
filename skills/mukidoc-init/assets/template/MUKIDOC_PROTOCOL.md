@@ -1,6 +1,6 @@
 # MukiDoc Agent Protocol
 
-<!-- MukiDoc protocol version: 0.4.0 -->
+<!-- MukiDoc protocol version: 0.5.0 -->
 
 ## Role
 
@@ -76,23 +76,6 @@ AGENTS.md 指向的上级约定，例如项目所在上层目录的 AGENTS.md，
 DECISION 与 DEVLOG 保留当时的判断和事实，不能把历史记录直接视为当前状态。Information 保存依据、证据和未成熟知识，其中的原始需求、旧方案或实验结果不自动成为当前设计。Evaluation 结论必须能够由相应证据支撑，并说明适用范围；一次局部检查通过不能直接证明整体目标成立。
 
 发现知识缺失、矛盾或无法确认的状态时，区分事实、推断和待确认事项。查询相关文档与工程证据，必要时向 Human 澄清，不补造设计意图、历史理由或验证结果。
-
-### Review：Human 确认过的文档
-
-正式文档大多由 Agent 写、由 Human 确认。Human 看过并确认的文档，在文件最开头、标题之前带一段 front matter：
-
-```yaml
----
-review: 2026-11-08
----
-```
-
-1. 有 `review`、没有 `changed`：这是 Human 在那天确认过的版本，可信度最高，高于没有 review 的文档和你自己的推断。它和代码或其他文档冲突时，当作有东西走偏了，提出来，不要悄悄改掉。
-2. 有 `review`、也有 `changed`：`review` 那天确认过，`changed` 那天又改过，改动的部分还没有确认。
-3. 没有 `review`：由 Agent 写成，还没有确认。依赖它之前，对照代码和已确认的文档。
-4. 修改已确认的文档时，加上或更新 `changed: 当天日期`，不动 `review`。只有 Human 能确认：除非 Human 明确说看过了这份文档，否则不要添加或更新 `review`。Human 再次确认后，更新 `review` 并去掉 `changed`。
-
-Project Context 中除 TODO 以外的文档、Design Chain 和 Evaluation 都可以被确认；TODO 和 Information 不做确认。
 
 ## Design
 
