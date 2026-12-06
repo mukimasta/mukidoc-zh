@@ -74,7 +74,7 @@ sequenceDiagram
         Agent->>Dir: 读
         Human->>Agent: 讨论
         Agent-->>Human: 起草更新内容
-        Human->>Dir: Human 确认后更新
+        Agent->>Dir: Human 确认后更新
     end
     Agent->>Dir: 根据 MukiCheck 检查
 

@@ -16,8 +16,7 @@ MukiDoc 将文档内容划分为三个信任等级（Trust Level），并用标�
 
 1. 文档级：通过 Markdown YAML Frontmatter 中的 trust 字段声明，作用于整份文档。（`trust: _LEVEL_`）
 2. 标题级：通过标题末尾的标识声明，作用于该标题下的全部内容。（`## _TITLE_ [_LEVEL_]`）
-3. 段落级：通过段落开头的标记声明，仅作用于当前段落。（`[_LEVEL_] _PARAGRAPH_`）
-4. 行内级：通过行内标记声明。
+3. 行内级：通过行内标记声明。
 	1. `_CONTENT_ [_LEVEL_: _CONTENT_] _CONTENT_`
 	2. `[_LEVEL_] _CONTENT_ [/_LEVEL_]`
 
@@ -36,6 +35,7 @@ MukiDoc 将文档内容划分为三个信任等级（Trust Level），并用标�
 4. Agent 可以主动修改 DRAFT 和 UNKNOWN 的内容。
 5. Agent 不得通过继承上层标记、移动内容或删除标记等方式提升内容的信任等级。
 6. 同义转义例如翻译可视为不改变信任等级。
+7. [DRAFT] Agent 对 VERIFIED 内容的提议，可以写成插入 VERIFIED 文档中、标记为 UNKNOWN 的修改稿，原文保持不变，由开发者审查后决定是否采纳。[/DRAFT]
 
 ### 作用范围
 
