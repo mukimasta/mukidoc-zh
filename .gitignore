@@ -2,5 +2,3 @@
 __pycache__/
 *.py[cod]
 .venv/
-AGENTS.md.bak.*
-MUKIDOC_PROTOCOL.md.bak.*
