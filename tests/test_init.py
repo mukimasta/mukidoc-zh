@@ -34,14 +34,31 @@ class InitTest(unittest.TestCase):
             text = (self.root / "mukidoc" / name).read_text(encoding="utf-8")
             self.assertTrue(text.startswith("---\ntrust: DRAFT\n---\n# "), name)
         self.assertEqual((self.root / "MUKIDOC_PROTOCOL.md").read_bytes(), BUNDLED.read_bytes())
+        self.assertTrue((self.root / "information").is_dir())
 
     def test_empty_project(self):
         result = run(self.root)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assert_skeleton()
+        self.assertTrue((self.root / ".git").is_dir())
         self.assertEqual((self.root / "AGENTS.md").read_text(encoding="utf-8"),
                          "# AGENTS\n\n" + REFERENCE + "\n")
         self.assertIn("MukiDoc 0.", result.stdout)
+        self.assertIn("提示：information/", result.stdout)
+        self.assertIn("提示：已自动初始化 Git 仓库", result.stdout)
+        self.assertNotIn("CLAUDE.md", result.stdout)
+
+    def test_claude_md_reminder(self):
+        (self.root / "CLAUDE.md").write_text("# CLAUDE\n\n项目说明。\n", encoding="utf-8")
+        result = run(self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("检测到 CLAUDE.md", result.stdout)
+
+    def test_claude_md_already_references_agents(self):
+        (self.root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+        result = run(self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("检测到 CLAUDE.md", result.stdout)
 
     def test_agents_with_title(self):
         (self.root / "AGENTS.md").write_text("# 我的项目\n\n已有的规矩。\n", encoding="utf-8")
@@ -77,8 +94,30 @@ class InitTest(unittest.TestCase):
         self.assertEqual(run(self.root).returncode, 0)
         child = self.root / "child"
         child.mkdir()
-        self.assertEqual(run(child).returncode, 0)
+        result = run(child)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((child / "mukidoc" / "OVERVIEW.md").is_file())
+        self.assertTrue((child / "information").is_dir())
+        self.assertFalse((child / ".git").exists())
+        self.assertNotIn("初始化 Git 仓库", result.stdout)
+
+    def test_existing_information_dir(self):
+        info = self.root / "information"
+        info.mkdir()
+        (info / "note.md").write_text("已有资料\n", encoding="utf-8")
+        result = run(self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((info / "note.md").read_text(encoding="utf-8"), "已有资料\n")
+        self.assertIn("保留已有的 information/", result.stdout)
+        self.assertNotIn("提示：information/", result.stdout)
+
+    def test_information_is_file(self):
+        (self.root / "information").write_text("not a dir\n", encoding="utf-8")
+        result = run(self.root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("information", result.stderr)
+        self.assertFalse((self.root / "mukidoc").exists())
+        self.assertFalse((self.root / ".git").exists())
 
     def test_missing_directory(self):
         result = run(self.root / "nope")

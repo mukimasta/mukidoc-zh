@@ -16,6 +16,7 @@ MukiDoc 只记录开发者的意图，让实现遵循意图，而不是反过来
 项目/
 ├── AGENTS.md              项目入口，开头引用协议
 ├── MUKIDOC_PROTOCOL.md    协议：告诉 Agent 在 MukiDoc 项目里怎样工作
+├── (information/)         可选：调研、原始素材等非意图参考材料
 └── mukidoc/
     ├── OVERVIEW.md        项目概览
     ├── PHILOSOPHY.md      项目理念
@@ -48,7 +49,7 @@ MukiDoc 只记录开发者的意图，让实现遵循意图，而不是反过来
 python3 skills/mukidoc-init/scripts/init_mukidoc.py /path/to/project
 ```
 
-脚本放入协议，在 `AGENTS.md` 开头引用协议（没有就新建），并在 `mukidoc/` 下建出 Core Context 的四份骨架文档，标记为 DRAFT。项目里已经有 MukiDoc 时，脚本不做任何改动。
+脚本放入协议，在 `AGENTS.md` 开头引用协议（没有就新建），在 `mukidoc/` 下建出 Core Context 的四份骨架文档（标记为 DRAFT），并在根目录创建可选目录 `information/`，以及在项目尚未纳入 Git 时初始化 Git 仓库。项目里已经有 MukiDoc 时，脚本不做任何改动。
 
 也可以把整个 `skills/mukidoc-init/` 目录交给支持 Skill 的 Agent，让它按 [SKILL.md](skills/mukidoc-init/SKILL.md) 初始化，结果和直接运行脚本完全一样。
 

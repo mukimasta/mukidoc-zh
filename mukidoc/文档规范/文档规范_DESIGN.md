@@ -21,21 +21,25 @@ Node Context 是落到具体的整体设计或模块设计：
 
 ## 目录结构
 
-项目根目录放入口 `AGENTS.md` 和协议 `MUKIDOC_PROTOCOL.md`，MukiDoc 文档都在 `mukidoc/` 下：
+项目根目录放入口 `AGENTS.md` 和协议 `MUKIDOC_PROTOCOL.md`，MukiDoc 文档都在 `mukidoc/` 下。根目录可设可选目录 `information/`，用于存放调研、原始素材、讨论记录、外部资料等非意图材料，避免混入 `mukidoc/`。
 
 ```
-mukidoc/
-├── OVERVIEW.md
-├── PHILOSOPHY.md
-├── ARCHITECTURE.md
-├── ROADMAP.md
-├── (TOP_DESIGN.md)
-├── (TOP_IMPLEMENTATION.md)
-├── (TOP_EVALUATION.md)
-└── _可嵌套节点_/
-    ├── (DESIGN.md)
-    ├── (IMPLEMENTATION.md)
-    └── (EVALUATION.md)
+项目/
+├── AGENTS.md
+├── MUKIDOC_PROTOCOL.md
+├── (information/)
+└── mukidoc/
+    ├── OVERVIEW.md
+    ├── PHILOSOPHY.md
+    ├── ARCHITECTURE.md
+    ├── ROADMAP.md
+    ├── (TOP_DESIGN.md)
+    ├── (TOP_IMPLEMENTATION.md)
+    ├── (TOP_EVALUATION.md)
+    └── _可嵌套节点_/
+        ├── (DESIGN.md)
+        ├── (IMPLEMENTATION.md)
+        └── (EVALUATION.md)
 
 (): optional
 ```

@@ -8,16 +8,20 @@
 2. 在根目录放入内置的 MUKIDOC_PROTOCOL.md。
 3. 在根目录的 AGENTS.md 中引用协议：没有就按模板新建；已有则在开头插入说明和协议引用。
 4. 在 mukidoc/ 下新建 Core Context 的四份文档，只有标题，信任等级为 DRAFT。
-5. 检查 MukiDoc 是否完整。
+5. 在根目录新建可选目录 information/（若已存在则保留）。
+6. 若项目尚未在 Git 仓库中，初始化 Git 仓库。
+7. 检查 MukiDoc 是否完整。
 """
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 PROTOCOL = "MUKIDOC_PROTOCOL.md"
 AGENTS = "AGENTS.md"
 DOC_ROOT = "mukidoc"
+INFO_DIR = "information"
 BUNDLED_PROTOCOL = Path(__file__).resolve().parent.parent / "assets" / PROTOCOL
 VERSION = re.compile(r"^MukiDoc (\d+\.\d+\.\d+)$", re.MULTILINE)
 
@@ -83,6 +87,25 @@ def check_existing(root):
     return found
 
 
+def in_git_repo(root):
+    return any((parent / ".git").exists() for parent in (root, *root.parents))
+
+
+def init_git(root):
+    if in_git_repo(root):
+        return "existing", None
+    try:
+        result = subprocess.run(["git", "init"], cwd=root, capture_output=True, text=True)
+    except FileNotFoundError:
+        return "failed", "未找到 git 命令"
+    except OSError as error:
+        return "failed", str(error)
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout).strip() or f"退出码 {result.returncode}"
+        return "failed", detail
+    return "created", None
+
+
 def verify(root, protocol_data):
     problems = []
     for name, title in CORE_CONTEXT.items():
@@ -97,6 +120,8 @@ def verify(root, protocol_data):
     agents = root / AGENTS
     if not agents.is_file() or REFERENCE not in agents.read_text(encoding="utf-8"):
         problems.append(f"{AGENTS} 里没有协议引用")
+    if not (root / INFO_DIR).is_dir():
+        problems.append(f"缺少 {INFO_DIR}/")
     return problems
 
 
@@ -114,8 +139,12 @@ def initialize(target):
     if agents.exists() and not agents.is_file():
         raise InitError(f"{AGENTS} 存在但不是文件")
     agents_text = agents.read_text(encoding="utf-8") if agents.exists() else None
+    info_dir = root / INFO_DIR
+    if info_dir.exists() and not info_dir.is_dir():
+        raise InitError(f"{INFO_DIR} 存在但不是目录")
 
     written = []
+    info_created = False
     try:
         # 4. Core Context
         (root / DOC_ROOT).mkdir()
@@ -133,10 +162,18 @@ def initialize(target):
             agents.write_text(insert_reference(agents_text), encoding="utf-8")
             agents_note = f"在已有的 {AGENTS} 开头插入协议引用"
         written.append(AGENTS)
+        # 5. information/
+        if not info_dir.exists():
+            info_dir.mkdir()
+            info_created = True
+            written.append(f"{INFO_DIR}/")
     except OSError as error:
         raise InitError(f"写入时出错：{error}。已写入：{'、'.join(written) or '无'}，没有回滚") from error
 
-    # 5. 完整性检查
+    # 6. Git
+    git_status, git_error = init_git(root)
+
+    # 7. 完整性检查
     problems = verify(root, protocol_data)
     if problems:
         raise InitError("完整性检查未通过：" + "；".join(problems) + f"。已写入：{'、'.join(written)}")
@@ -146,11 +183,23 @@ def initialize(target):
         f"- 放入 {PROTOCOL}",
         f"- {agents_note}",
         f"- 在 {DOC_ROOT}/ 下新建 " + "、".join(n.removesuffix('.md') for n in CORE_CONTEXT) + "，信任等级为 DRAFT",
-        "- 完整性检查通过",
+        f"- {'新建' if info_created else '保留已有的'} {INFO_DIR}/",
     ]
+    if git_status == "created":
+        lines.append("- 初始化 Git 仓库")
+    lines.append("- 完整性检查通过")
+    if info_created:
+        lines.append(f"提示：{INFO_DIR}/ 为可选目录，用于存放调研、原始素材等非意图参考材料，不需要可直接删除。")
+    if git_status == "created":
+        lines.append("提示：已自动初始化 Git 仓库（用于记录文档与代码的历史演化），不需要可删除 .git/。")
+    elif git_status == "failed":
+        lines.append(f"提醒：未自动初始化 Git 仓库（{git_error}），MukiDoc 默认使用 Git 记录历史，建议手动执行 git init。")
     claude = root / "CLAUDE.md"
-    if not (claude.is_file() and AGENTS in claude.read_text(encoding="utf-8", errors="replace")):
-        lines.append(f"提醒：Claude Code 默认读 CLAUDE.md，不读 {AGENTS}；用 Claude Code 的话，需要让 CLAUDE.md 引用 {AGENTS}。")
+    if claude.is_file() and AGENTS not in claude.read_text(encoding="utf-8", errors="replace"):
+        lines.append(
+            f"提醒：检测到 CLAUDE.md，Claude Code 在存在 CLAUDE.md 时默认不读 {AGENTS}；"
+            f"用 Claude Code 的话，需要在 CLAUDE.md 中引用 {AGENTS}。"
+        )
     return "\n".join(lines)
 
 
