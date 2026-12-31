@@ -41,19 +41,39 @@ MukiDoc 只记录开发者的意图，让实现遵循意图，而不是反过来
 2. DRAFT：开发者的草稿，或开发者模糊同意、由 Agent 撰写的内容，作为暂定规范参考。
 3. UNKNOWN：开发者没有看过的内容，Agent 自行判断可信程度。
 
-## 初始化
+## 使用
 
-需要 Python 3.9 或更新版本，不依赖第三方库：
+不用安装，把仓库链接交给你的 Agent 就行。
 
-```sh
-python3 skills/mukidoc-init/scripts/init_mukidoc.py /path/to/project
-```
+初始化：
+
+> 用 MukiDoc 初始化这个项目：https://github.com/mukimasta/mukidoc-zh
+
+升级：
+
+> 把这个项目的 MukiDoc 升级到最新版：https://github.com/mukimasta/mukidoc-zh
+
+初始化只建出骨架，文档内容由你来写，或和 Agent 讨论后由它起草。
+
+### 给 Agent
+
+初始化：
+
+1. 把本仓库克隆到临时目录。
+2. 运行初始化脚本，需要 Python 3.9 或更新版本，不依赖第三方库：
+
+    ```sh
+    python3 skills/mukidoc-init/scripts/init_mukidoc.py /path/to/project
+    ```
+
+3. 把脚本的输出告诉开发者。
 
 脚本放入协议，在 `AGENTS.md` 开头引用协议（没有就新建），在 `mukidoc/` 下建出 Core Context 的四份骨架文档（标记为 DRAFT），并在根目录创建可选目录 `information/`，以及在项目尚未纳入 Git 时初始化 Git 仓库。项目里已经有 MukiDoc 时，脚本不做任何改动。
 
-也可以把整个 `skills/mukidoc-init/` 目录交给支持 Skill 的 Agent，让它按 [SKILL.md](skills/mukidoc-init/SKILL.md) 初始化，结果和直接运行脚本完全一样。
+升级：
 
-初始化只建出骨架，文档内容由你来写，或和 Agent 讨论后由它起草。
+1. 用本仓库最新的 [MUKIDOC_PROTOCOL.md](MUKIDOC_PROTOCOL.md) 整份覆盖项目里的，不需要逐字比对新旧协议。
+2. 读新协议，对照项目的 `mukidoc/` 和 `AGENTS.md`，看有没有需要跟着修改的地方。没有就到此为止；有就按新协议里的修改权限处理，交给开发者审查。
 
 ## 了解更多
 
