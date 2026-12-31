@@ -1,6 +1,8 @@
 # MUKIDOC_PROTOCOL
 
-MukiDoc 0.6.1
+MukiDoc 0.6.2
+
+GitHub：https://github.com/mukimasta/mukidoc-zh
 
 ## Role
 
