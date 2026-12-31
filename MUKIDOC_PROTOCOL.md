@@ -1,6 +1,6 @@
 # MUKIDOC_PROTOCOL
 
-MukiDoc 0.6.2
+MukiDoc 0.6.3
 
 GitHub：https://github.com/mukimasta/mukidoc-zh
 
